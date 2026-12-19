@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 이 페이지는 아무 곳에도 연결하지 않는다: 외부 스크립트·글꼴·분석 도구 없음, fetch/XHR 차단 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="스마트스토어·쿠팡 주문 엑셀을 한 표로 합쳐 택배사 대량 접수 양식(.xlsx)으로 내려받는 무료 도구. 파일은 브라우저 안에서만 처리합니다.">
+<title>셀러 주문 합치기 — 택배 대량 접수 양식 만들기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>셀러 주문 합치기</h1>
+      <p class="sub">스마트스토어·쿠팡 주문 엑셀을 한 표로 합쳐 택배사 대량 접수 양식으로 내려받아요.</p>
+    </div>
+    <p class="privacy" id="privacy">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v3H9V6Zm3 7a2 2 0 0 1 1 3.73V19h-2v-2.27A2 2 0 0 1 12 13Z"/></svg>
+      <span>파일은 이 컴퓨터 밖으로 나가지 않아요</span>
+    </p>
+  </div>
+  <nav class="steps" aria-label="단계">
+    <button type="button" class="step" data-step="1"><b>1</b> 파일 올리기</button>
+    <button type="button" class="step" data-step="2"><b>2</b> 합친 표 확인</button>
+    <button type="button" class="step" data-step="3"><b>3</b> 택배 양식 내려받기</button>
+  </nav>
+</header>
+
+<main id="app">
+  <section class="panel" id="step1" aria-labelledby="h1">
+    <h2 id="h1" class="visually-hidden">1. 파일 올리기</h2>
+    <label class="drop" id="drop" for="file-input">
+      <input type="file" id="file-input" multiple accept=".xlsx,.csv,.tsv,.txt,.xls">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40"><path fill="currentColor" d="M11 16V7.85l-2.6 2.6L7 9l5-5 5 5-1.4 1.45-2.6-2.6V16h-2Zm-5 4a2 2 0 0 1-2-2v-3h2v3h12v-3h2v3a2 2 0 0 1-2 2H6Z"/></svg>
+      <strong>주문 파일을 여기에 끌어다 놓으세요</strong>
+      <span>또는 <u>눌러서 파일 고르기</u> · 스마트스토어·쿠팡 주문 엑셀(.xlsx), CSV · 여러 개 한 번에</span>
+    </label>
+    <p class="note">마켓 사이트에 로그인하거나 자료를 가져오지 않아요. 판매자센터에서 직접 내려받은 파일만 올려 주세요.</p>
+    <div id="files" aria-live="polite"></div>
+    <div class="actions" id="step1-actions"></div>
+    <ol class="howto" id="howto">
+      <li><b>주문 엑셀 받기</b><span>스마트스토어 판매자센터(발주/발송관리)와 쿠팡 Wing(배송관리 → 배송리스트)에서 주문 엑셀을 내려받아요. 비밀번호를 걸어 받은 스마트스토어 파일도 돼요.</span></li>
+      <li><b>여기에 놓기</b><span>파일을 한꺼번에 끌어다 놓아요. 처음 보는 꼴의 파일은 받는 분·전화·주소 같은 열을 한 번만 골라 주면 다음부터 알아봐요.</span></li>
+      <li><b>합친 표 확인 → 내려받기</b><span>받는 분·전화·주소가 같은 주문은 합포장 후보로 묶어 보여 줘요. 택배사 양식(CJ대한통운·우체국·롯데·한진)을 골라 엑셀로 받아요.</span></li>
+    </ol>
+  </section>
+
+  <section class="panel" id="step2" hidden aria-labelledby="h2">
+    <h2 id="h2" class="visually-hidden">2. 합친 표 확인</h2>
+    <div id="table-area"></div>
+  </section>
+
+  <section class="panel" id="step3" hidden aria-labelledby="h3">
+    <h2 id="h3" class="visually-hidden">3. 택배 양식 내려받기</h2>
+    <div id="export-area"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>무료 · 서버 없음 · 열 설정과 양식 틀만 이 브라우저(localStorage)에 저장해요. 주문 내용은 저장하지 않아요.
+    <button type="button" class="linklike" id="clear-storage">저장된 설정 지우기</button></p>
+  <p>만든 사람: 노모데브 · 쓰다가 막히거나 넣고 싶은 마켓·택배사 양식이 있으면 <a href="https://www.threads.com/@nomoredev.kr" target="_blank" rel="noopener noreferrer">스레드 @nomoredev.kr</a>로 알려 주세요.</p>
+</footer>
+<noscript><p class="noscript">이 도구는 자바스크립트가 켜져 있어야 동작해요.</p></noscript>
+</body>
+</html>
