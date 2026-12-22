@@ -6,7 +6,7 @@
 <!-- 이 페이지는 아무 곳에도 연결하지 않는다: 외부 스크립트·글꼴·분석 도구 없음, fetch/XHR 차단 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="스마트스토어·쿠팡 주문 엑셀을 한 표로 합쳐 택배사 대량 접수 양식(.xlsx)으로 내려받는 무료 도구. 파일은 브라우저 안에서만 처리합니다.">
+<meta name="description" content="스마트스토어·쿠팡 주문 엑셀을 한 표로 합쳐 택배사 대량 접수 양식(.xlsx)으로 내려받고, 택배사 송장번호를 마켓 발송처리 파일로 되돌려 넣는 무료 도구. 파일은 브라우저 안에서만 처리합니다.">
 <title>셀러 주문 합치기 — 택배 대량 접수 양식 만들기</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="app.css">
@@ -17,7 +17,7 @@
   <div class="top-inner">
     <div class="brand">
       <h1>셀러 주문 합치기</h1>
-      <p class="sub">스마트스토어·쿠팡 주문 엑셀을 한 표로 합쳐 택배사 대량 접수 양식으로 내려받아요.</p>
+      <p class="sub">스마트스토어·쿠팡 주문 엑셀을 한 표로 합쳐 택배사 대량 접수 양식으로 내려받고, 송장번호를 마켓 발송처리 파일로 되돌려 넣어요.</p>
     </div>
     <p class="privacy" id="privacy">
       <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v3H9V6Zm3 7a2 2 0 0 1 1 3.73V19h-2v-2.27A2 2 0 0 1 12 13Z"/></svg>
@@ -28,6 +28,7 @@
     <button type="button" class="step" data-step="1"><b>1</b> 파일 올리기</button>
     <button type="button" class="step" data-step="2"><b>2</b> 합친 표 확인</button>
     <button type="button" class="step" data-step="3"><b>3</b> 택배 양식 내려받기</button>
+    <button type="button" class="step" data-step="4"><b>4</b> 송장번호 넣기</button>
   </nav>
 </header>
 
@@ -46,7 +47,8 @@
     <ol class="howto" id="howto">
       <li><b>주문 엑셀 받기</b><span>스마트스토어 판매자센터(발주/발송관리)와 쿠팡 Wing(배송관리 → 배송리스트)에서 주문 엑셀을 내려받아요. 비밀번호를 걸어 받은 스마트스토어 파일도 돼요.</span></li>
       <li><b>여기에 놓기</b><span>파일을 한꺼번에 끌어다 놓아요. 처음 보는 꼴의 파일은 받는 분·전화·주소 같은 열을 한 번만 골라 주면 다음부터 알아봐요.</span></li>
-      <li><b>합친 표 확인 → 내려받기</b><span>받는 분·전화·주소가 같은 주문은 합포장 후보로 묶어 보여 줘요. 택배사 양식(CJ대한통운·우체국·롯데·한진)을 골라 엑셀로 받아요.</span></li>
+      <li><b>합친 표 확인 → 내려받기</b><span>받는 분·전화·주소가 같은 주문은 합포장 후보로 묶어 보여 줘요. 택배사 양식(CJ대한통운·우체국·롯데·한진·로젠)을 골라 엑셀로 받아요.</span></li>
+      <li><b>송장번호 되돌려 넣기</b><span>택배사 프로그램에서 송장번호가 붙은 엑셀을 받아 4단계에 올리면, 스마트스토어·쿠팡 발송처리 일괄 등록 파일이 나와요.</span></li>
     </ol>
   </section>
 
@@ -58,6 +60,11 @@
   <section class="panel" id="step3" hidden aria-labelledby="h3">
     <h2 id="h3" class="visually-hidden">3. 택배 양식 내려받기</h2>
     <div id="export-area"></div>
+  </section>
+
+  <section class="panel" id="step4" hidden aria-labelledby="h4">
+    <h2 id="h4" class="visually-hidden">4. 송장번호 넣기</h2>
+    <div id="tracking-area"></div>
   </section>
 </main>
 

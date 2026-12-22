@@ -167,11 +167,45 @@ table.cols { width: 100%; border-collapse: collapse; margin-top: 10px; font-size
 .dl-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding: 12px 16px; background: var(--card); border: 1px solid #9fd4cc; border-radius: var(--radius); box-shadow: 0 0 0 3px var(--primary-weak); }
 .dl-bar strong { font-size: 16px; }
 .actions.start { justify-content: flex-start; }
-.howto { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0; margin: 28px 0 0; }
+.howto { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0; margin: 28px 0 0; }
 .howto li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
 .howto li b { color: var(--fg); font-size: 15px; }
 .howto li b::before { content: counter(s); display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--primary-weak); color: var(--primary); font-size: 13px; }
 .preview td, .preview th { white-space: nowrap; }
+
+/* 4단계: 송장번호 넣기 (v1) */
+.small-drop { padding: 24px 20px; }
+.result-card .map-editor { margin-top: 10px; }
+.actions .grow { margin-left: auto; }
+.refbox label { grid-template-columns: 70px 1fr; }
+.refbox .check-line { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.refbox p { margin: 2px 0 0; }
+.ok-text { color: var(--primary); font-weight: 600; }
+.review, .market { margin-top: 18px; }
+.review h3, .market h3 { margin: 0 0 6px; font-size: 16px; }
+.review p, .market > p { margin: 0 0 8px; }
+.first-try { color: #7a4a06; }
+.first-try strong { color: var(--warn); }
+.review-wrap { max-height: 360px; }
+.orders td.c-pick select { max-width: 340px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 7px; }
+tr.rv-manual td, tr.rv-skipped td { background: #f8fafc; }
+.unlinked { margin-top: 14px; }
+.unlinked summary { cursor: pointer; font-weight: 600; color: var(--warn); }
+.unlinked .table-wrap { margin-top: 8px; }
+.market-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.market-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; display: grid; gap: 8px; min-width: 0; }
+.market-card > * { min-width: 0; }
+.market-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.market-title { margin-right: auto; }
+.market-head strong { font-size: 16px; }
+.market-card .warn-box p { margin-top: 4px; }
+.market-card .warn-box { margin-top: 0; }
+.market-card .linklike { justify-self: start; }
+.courier { display: flex; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; }
+.courier select, .courier input { padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; }
+.market-editor { padding: 8px 10px; }
+.market-preview .table-wrap { max-height: none; }
+.market-preview p { margin: 4px 0 0; }
 
 @media (max-width: 860px) {
   .export-grid { grid-template-columns: 1fr; }
